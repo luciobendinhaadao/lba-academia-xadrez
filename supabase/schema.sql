@@ -24,6 +24,8 @@ create table if not exists public.galeria (
   id uuid primary key default gen_random_uuid(),
   tipo text not null check (tipo in ('imagem','video')),
   titulo text not null,
+  legenda text not null default '',
+  categoria text not null default 'Aulas',
   url text not null,
   storage_path text,
   ordem integer not null default 0,
