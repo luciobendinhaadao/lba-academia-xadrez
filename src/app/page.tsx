@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
-type GalleryItem = { id:string; titulo:string; legenda?:string; categoria?:string; url:string; created_at?:string };\n\nconst plans = [
+type GalleryItem = { id:string; titulo:string; legenda?:string; categoria?:string; url:string; created_at?:string };
+
+const plans = [
   {name:"Individual",price:"45.000",duration:"1 hora por aula",frequency:"2 vezes por semana",detail:"Acompanhamento individual para desenvolver fundamentos, estratégia e confiança.",items:["1 aluno","2 aulas por semana","Deslocação em Luanda incluída","Tabuleiro e material de estudo"],featured:false},
   {name:"Pacote Mangolé",price:"75.000",duration:"1h30 por aula",frequency:"2 vezes por semana",detail:"Treino individual com maior profundidade, exercícios tácticos e análise de partidas.",items:["1 aluno","2 aulas por semana","Treino táctico aprofundado","Deslocação e material incluídos"],featured:true},
   {name:"Pacote Família",price:"100.000",duration:"2 horas por aula",frequency:"2 vezes por semana",detail:"Uma experiência de aprendizagem partilhada para crianças da mesma casa.",items:["Até 3 crianças","2 aulas por semana","Acompanhamento conjunto","Deslocação e material incluídos"],featured:false}
@@ -11,7 +13,9 @@ type GalleryItem = { id:string; titulo:string; legenda?:string; categoria?:strin
 
 export default function Home(){
  const [form,setForm]=useState({responsavel:"",telefone:"",bairro:"",idades:"",plano:"Individual",observacoes:""});
- const [sending,setSending]=useState(false); const [message,setMessage]=useState("");\n const [gallery,setGallery]=useState<GalleryItem[]>([]);\n useEffect(()=>{ if(!supabase)return; supabase.from("galeria").select("id,titulo,legenda,categoria,url,created_at").eq("activo",true).order("ordem",{ascending:true}).order("created_at",{ascending:false}).then(({data})=>{if(data)setGallery(data as GalleryItem[]);}); },[]);
+ const [sending,setSending]=useState(false); const [message,setMessage]=useState("");
+ const [gallery,setGallery]=useState<GalleryItem[]>([]);
+ useEffect(()=>{ if(!supabase)return; supabase.from("galeria").select("id,titulo,legenda,categoria,url,created_at").eq("activo",true).order("ordem",{ascending:true}).order("created_at",{ascending:false}).then(({data})=>{if(data)setGallery(data as GalleryItem[]);}); },[]);
  const whatsapp=(text:string)=>"https://wa.me/244941082712?text="+encodeURIComponent(text);
  async function submit(e:React.FormEvent){
   e.preventDefault(); setSending(true);setMessage("");
